@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1256: Eclipse Bolometer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Observatory Status">
+      <div class="hud-brand">
+        <span class="brand-code">G1256</span>
+        <span class="brand-title">Eclipse Bolometer</span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" id="hud-level" title="Current Observatory Chamber">
+          <span class="stat-label">Dome</span>
+          <span class="stat-value" id="val-level">1 / 6</span>
+        </div>
+
+        <div class="stat-pill" id="hud-heat" title="Hidden Heat Sources Mapped">
+          <span class="stat-label">Heat</span>
+          <span class="stat-value" id="val-heat">0 / 2</span>
+        </div>
+
+        <div class="stat-pill" id="hud-hearts" title="Shield Hearts">
+          <span class="stat-label">Hearts</span>
+          <span class="stat-value" id="val-hearts">3</span>
+        </div>
+
+        <div class="stat-pill" id="hud-timer" title="Time Left">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="val-timer">90s</span>
+        </div>
+
+        <div class="stat-pill" id="hud-score" title="Total Score">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="val-score">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="btn btn-secondary" id="btn-levels">Domes</button>
+        <button type="button" class="btn btn-secondary" id="btn-mute">Sound: On</button>
+        <button type="button" class="btn btn-primary" id="btn-restart">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="900" height="540" aria-label="Eclipse Bolometer Canvas"></canvas>
+
+      <div class="overlay" id="overlay-screen" role="dialog" aria-modal="true">
+        <div class="overlay-card" id="overlay-card">
+          <p class="overlay-tag" id="overlay-tag">G1256 &bull; PLATFORMER &bull; EASY</p>
+          <h1 class="overlay-title" id="overlay-title">Eclipse Bolometer</h1>
+          <p class="overlay-desc" id="overlay-desc">
+            Jump across dark observatory balconies and aim your bolometer beam to map hidden heat sources.
+            Watch out: cracked tiles crumble 2 seconds after you step on them, and solar penumbras sweep the room!
+          </p>
+          <ul class="overlay-tips" id="overlay-tips">
+            <li><strong>Move &amp; Jump:</strong> A/D or Left/Right to move, W / Up / Space to jump</li>
+            <li><strong>Aim Beam:</strong> Move your mouse (or press E) to scan hidden heat sources</li>
+            <li><strong>Crumble Tiles:</strong> Dashed orange tiles fall 2 seconds after you step on them</li>
+          </ul>
+          <div class="level-grid hidden" id="level-select-grid"></div>
+          <div class="overlay-buttons" id="overlay-buttons">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-overlay-primary">Start Dome 1</button>
+            <button type="button" class="btn btn-secondary btn-lg hidden" id="btn-overlay-secondary">Choose Dome</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <span id="hint-banner">Tip: Aim your mouse beam at glowing heat spots to map them! Jump off cracked tiles before they fall.</span>
+      <span class="key-guide">Move: A/D or Arrows &bull; Jump: W/Up/Space &bull; Aim: Mouse &bull; Restart: R</span>
+    </footer>
+  </div>
+
+  <script src="src/constants.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/entities.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/hud.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
